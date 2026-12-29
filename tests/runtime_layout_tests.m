@@ -81,6 +81,8 @@ static void TestPlan(NSString *resources, const KRWPlanCase *test) {
     if (!KRWTargetConfigure(&layout, test->subtype, &target, &error)) {
         Fail(test, @"target", error ?: @"configuration failed");
     }
+    // Both 39-bit and wide-VA (42-bit) layouts carry the socket/PTOV globals,
+    // so every plan must enable the persistent socket carrier.
     if (!target.socketCompatible) {
         Fail(test, @"target", @"socket compatibility is wrong");
     }
